@@ -68,7 +68,7 @@
 
 ## Структура проекта
 
-psychology-ai-assistant/
+```text psychology-ai-assistant/
 │
 ├── app.py                  # Streamlit-интерфейс (6 вкладок)
 ├── agents.py               # четыре агента + автопроверки терминологии
@@ -90,7 +90,7 @@ psychology-ai-assistant/
 │   └── катастрофизация.txt
 │
 └── screenshots/
-
+```
 ## Демонстрация проекта
 
 - **Ссылка на GitHub-репозиторий:** [github.com/Arina723/psychology-ai-assistant](https://github.com/Arina723/psychology-ai-assistant)
