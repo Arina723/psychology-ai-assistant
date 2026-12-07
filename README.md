@@ -154,6 +154,7 @@ streamlit run app.py
 <img width="1512" height="914" alt="продолжение 2" src="https://github.com/user-attachments/assets/54cfe28b-2cdb-4301-8071-4e6e3e68c711" />
 <img width="1523" height="919" alt="Оценка Судьи" src="https://github.com/user-attachments/assets/4efd8856-6b06-410e-aaee-155bb0733434" />
 
+<img width="2122" height="625" alt="изображение" src="https://github.com/user-attachments/assets/5a482a54-7d6f-4352-8f54-5b7affe345e0" />
 
 
 
