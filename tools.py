@@ -1,5 +1,5 @@
-
 import json
+import re
 from pathlib import Path
 
 # Пути к файлам проекта
@@ -13,6 +13,32 @@ def add_numbers(a, b):
     return a + b
 
 
+def _term_matches(search_term: str, candidate: str) -> bool:
+    """Гибкое сравнение: точное совпадение или вхождение по основе слова."""
+    search_term = search_term.strip().lower()
+    candidate = str(candidate).strip().lower()
+
+    if not search_term or not candidate:
+        return False
+
+    if candidate == search_term:
+        return True
+
+    if candidate.endswith(("ие", "ия")):
+        stem = candidate[:-2]
+    elif candidate.endswith(("ь", "я")):
+        stem = candidate[:-1]
+    else:
+        stem = candidate
+
+    if len(stem) >= 5 and stem in search_term:
+        return True
+
+    return bool(
+        re.search(r"(?<!\w)" + re.escape(candidate) + r"(?!\w)", search_term)
+    )
+
+
 def lookup_glossary(term):
     """Ищет определение психологического термина в словаре."""
 
@@ -23,9 +49,14 @@ def lookup_glossary(term):
         with open(GLOSSARY_PATH, "r", encoding="utf-8") as file:
             glossary = json.load(file)
 
+        search_term = str(term).strip().lower()
+
+        if not search_term:
+            return "Термин не найден в глоссарии."
+
         if isinstance(glossary, dict):
             for key, value in glossary.items():
-                if str(key).strip().lower() == term.strip().lower():
+                if _term_matches(search_term, key):
                     return str(value)
 
         elif isinstance(glossary, list):
@@ -37,7 +68,7 @@ def lookup_glossary(term):
                         item.get("определение", "")
                     )
 
-                    if str(name).strip().lower() == term.strip().lower():
+                    if _term_matches(search_term, name):
                         return str(definition)
 
         return f"Термин «{term}» не найден в глоссарии."
